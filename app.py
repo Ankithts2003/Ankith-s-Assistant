@@ -17,7 +17,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from rag import ROOT, answer_question
+# Hugging Face sets SPACE_ID. ZeroGPU must see this import before the
+# embedding library is loaded.
+_ON_SPACE = bool(os.getenv("SPACE_ID"))
+if _ON_SPACE:
+    import spaces
+
+from rag import ROOT, answer_question, ensure_index
 
 RATE_LIMIT_REQUESTS = int(os.getenv("RATE_LIMIT_REQUESTS", "8"))
 RATE_LIMIT_WINDOW_SECONDS = int(os.getenv("RATE_LIMIT_WINDOW_SECONDS", "60"))
@@ -122,7 +128,57 @@ def chat(body: ChatRequest, request: Request) -> dict[str, str]:
     return {"reply": result.text}
 
 
-if __name__ == "__main__":
-    import uvicorn
+def _prior_from_history(message: str, history) -> str | None:
+    """Same short-follow-up rule as the local page, for Gradio's history list."""
+    words = message.split()
+    if len(words) > 4 and not FOLLOW_UP.search(message):
+        return None
+    for turn in reversed(history or []):
+        content = ""
+        role = "user"
+        if isinstance(turn, dict):
+            role = str(turn.get("role") or "")
+            content = turn.get("content") or ""
+        elif isinstance(turn, (list, tuple)) and turn:
+            content = turn[0] or ""
+        if role == "user" and isinstance(content, str) and content.strip():
+            return content.strip()
+    return None
 
-    uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", "7860")))
+
+if _ON_SPACE:
+    import gradio as gr
+
+    @spaces.GPU(duration=30)
+    def respond(message, history):
+        question = (message or "").strip()
+        if not question:
+            return "Ask a question about Ankith."
+        result = answer_question(
+            question,
+            prior_user_question=_prior_from_history(question, history),
+        )
+        return result.text
+
+    try:
+        ensure_index()
+    except Exception as exc:
+        print(f"Index will be built on the first question: {exc}")
+
+    demo = gr.ChatInterface(
+        respond,
+        title="Ankith's Assistant",
+        description="Ask about Ankith, or ask anything else.",
+    )
+
+
+if __name__ == "__main__":
+    if _ON_SPACE:
+        try:
+            demo.launch(ssr_mode=False)
+        except TypeError:
+            demo.launch()
+    else:
+        import uvicorn
+
+        uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", "7860")))

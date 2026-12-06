@@ -3,8 +3,8 @@ title: Ankith's Assistant
 emoji: 💬
 colorFrom: blue
 colorTo: indigo
-sdk: docker
-app_port: 7860
+sdk: gradio
+app_file: app.py
 pinned: false
 ---
 
@@ -105,8 +105,8 @@ Do not put a phone number or a street address in a file you will push to GitHub.
 GitHub stores the code. GitHub Pages cannot run this Python app. Host the bot, then point the portfolio at that host.
 
 1. Push the repo to GitHub. Do not push `.env`.
-2. Create a Hugging Face Docker Space from that repo, or run `docker build` on any server. The container listens on port 7860.
-3. Put `GEMINI_API_KEY` or `GROQ_API_KEY` in the host's secrets, not in the repo.
+2. Create a public Gradio Space on ZeroGPU and link this repo. Docker Spaces are paid. A Static Space cannot run Python.
+3. Put `GEMINI_API_KEY` or `GROQ_API_KEY` in the host's secrets, not in the repo. Set `LLM_PROVIDER=gemini` if you use Gemini.
 4. On the portfolio page, embed the chat:
 
 ```html
@@ -134,10 +134,10 @@ curl -X POST https://YOUR-SPACE.hf.space/api/chat \
 
 ## Deploy so the laptop can stay off
 
-1. Create a new Docker Space on Hugging Face and push this repo. The `Dockerfile` listens on port 7860, which Spaces expects.
+1. Create a public Gradio Space on ZeroGPU and push this repo. The chat function is marked `@spaces.GPU`, which that free hardware requires before it will start.
 2. In the Space settings, add a secret named `GROQ_API_KEY` or `GEMINI_API_KEY`. Do not put the key in a file.
 3. Set `LLM_PROVIDER` and `CONTEXT_MODE` as Space variables if you do not want the defaults (`groq` and `rag`).
-4. The free CPU Space only runs this Python app and the small embedding model. Groq or Gemini writes the replies.
+4. The Space runs this Python app and the small embedding model. Groq or Gemini writes the replies. The free ZeroGPU quota limits how many questions each visitor can ask.
 
 Question logs on a free Space disappear when the Space restarts. That is enough to see what visitors ask during a demo. Copy `logs/questions.jsonl` off the machine if you want to keep it.
 
