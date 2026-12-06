@@ -1,11 +1,17 @@
-<!-- Replace this sample with your real work experience. The loader ignores HTML comments. -->
+# Experience
 
-# Work experience
+## AI R&D Developer, Elinnos Systems Private Limited
 
-## Backend intern, Sample Labs
+September 2025 to present. Bangalore.
 
-June 2024 to August 2024, Bengaluru.
+- Ran LoRA-based fine-tuning of LLMs across the pipeline: tokenization, instruction tuning, training configuration such as epochs and learning rate, loss monitoring, and model evaluation.
+- Applied PEFT and multi-task learning to adapt pretrained models to domain-specific tasks.
+- Developed LLM and RAG features that call the OpenAI API and the Anthropic API through a secure, authenticated architecture.
+- Developed a cross-platform desktop application with Electron, JavaScript, TypeScript, and C++.
 
-Ankith built internal REST endpoints with FastAPI and PostgreSQL for an operations dashboard. One report query was slow. He traced it to a missing index, added that index, and brought the query from several seconds down to under 300ms.
+## Python Full Stack Developer, Palle Technologies
 
-He also wrote request validation so bad payloads failed at the edge of the API instead of halfway through a database write.
+March 2025 to August 2025.
+
+- Completed Python full-stack training covering HTML, CSS, JavaScript, and Python back-end fundamentals.
+- Practised the web development cycle, including relational databases and connecting the back end to the front end.

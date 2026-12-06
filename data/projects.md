@@ -1,15 +1,12 @@
-<!-- Replace this sample with your real projects. The loader ignores HTML comments. -->
-
 # Projects
 
-## Docs RAG
+## EvalGate CI
 
-Docs RAG is a question-answering app over a documentation set. It splits markdown into chunks, embeds those chunks with a small local embedding model, stores the vectors in Chroma, and retrieves the top few chunks for each question. A hosted chat model then answers only from those chunks and the reply cites the source file.
+A regression-test gate for RAG applications. Stack: Python, FastAPI, Next.js, PostgreSQL, GitHub Actions.
 
-Stack: Python, FastAPI, Chroma, and sentence embeddings. This is Ankith's strongest project because it covers chunking, retrieval, grounded answers, and citations end to end.
+- Tests a RAG app against 88 golden questions on every pull request and returns pass, fail, or inconclusive.
+- Uses bootstrap statistics, pinned baselines, and fixed score floors so quality cannot decline unnoticed.
+- Caught an injected prompt bug. Fact coverage dropped from 0.85 to 0.14. The measured detection limit was about a 0.12 drop, checked on deterministic and Ollama targets.
+- Ankith built the FastAPI backend, the PostgreSQL run history, the Next.js dashboard, and the GitHub Actions workflow that posts reports on pull requests.
 
-## Campus Events API
-
-Campus Events API is a small service for listing campus events and signing up attendees. Organizers can create an event, and students can reserve a seat until capacity is full.
-
-Stack: Python, FastAPI, PostgreSQL, and Docker. Signup is one transaction so two people cannot take the last seat at the same time.
+This is his strongest project.

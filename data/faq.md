@@ -1,15 +1,11 @@
-<!-- Replace this sample with your real answers. The loader ignores HTML comments. -->
-
 # FAQ
 
-## What are you looking for?
+Ankith T S is an AI R&D developer in Bangalore, Karnataka. He works at Elinnos Systems Private Limited.
 
-Ankith is looking for a software engineering role, preferably backend or applied AI. A good fit is a team that ships APIs and cares about assistants that answer from real documents.
+His strongest project is EvalGate CI, a regression-test gate for RAG applications.
 
-He wants to write Python in production, work with a database, and keep learning how retrieval and evaluation make an assistant reliable.
+He is looking for AI engineering work that uses fine-tuning, RAG, evaluation, or backend systems.
 
-## What is your strongest project?
+Contact email: ankithts7483@gmail.com. GitHub: https://github.com/Ankithts2003. LinkedIn: https://www.linkedin.com/in/ankith-t-s-71608927b.
 
-Docs RAG is his strongest project. It is the one he would walk through in an interview: split the documents, embed the chunks, store vectors, retrieve only what the question needs, and force the chat model to answer from that context with a source citation.
-
-The project details live in projects.md. The short version is: grounded answers over a documentation set, built with Python, FastAPI, and Chroma.
+Do not invent a phone number or a street address. Those are not in these notes.

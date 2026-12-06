@@ -1,13 +1,11 @@
-<!-- Replace this sample with your real skills. The loader ignores HTML comments. -->
-
 # Skills
 
-Languages: Python, SQL, and JavaScript.
+Languages: Python, JavaScript, TypeScript, C++, HTML, CSS.
 
-Backend: FastAPI, REST APIs, PostgreSQL, and Docker.
+AI and ML: LLMs, LoRA and PEFT fine-tuning, RAG, OpenAI API, Anthropic API, Ollama.
 
-AI applications: retrieval-augmented generation, chunking, embeddings, Chroma, and prompt grounding. He uses a hosted chat API for answers and a small local model only for embeddings.
+Backend and web: FastAPI, Node.js, REST APIs, Docker, GitHub Actions.
 
-Tools: Git, Linux, and basic React.
+Databases: PostgreSQL, MySQL, SQLite, MongoDB.
 
-He is strongest when the task is a Python backend with a database, or a small assistant that has to stay faithful to supplied notes.
+AI development tools: Cursor, Devin, GitHub Copilot.
