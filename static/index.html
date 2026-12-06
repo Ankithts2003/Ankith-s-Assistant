@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ankith's Assistant</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c1915;
+      --muted: #5c564c;
+      --line: #e4ddd2;
+      --paper: #f7f4ef;
+      --card: #fffdf9;
+      --accent: #1f4d3a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+    h1 { font-size: 2rem; font-weight: 600; margin: 0 0 8px; }
+    .lede { color: var(--muted); line-height: 1.5; margin: 0 0 20px; }
+    .note {
+      background: #f3ead8;
+      border: 1px solid #e2d3b4;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+    #log {
+      min-height: 280px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 16px;
+    }
+    .msg { margin: 0 0 14px; line-height: 1.45; white-space: pre-wrap; }
+    .msg strong { font-family: "Segoe UI", sans-serif; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    form { display: flex; gap: 8px; margin-top: 12px; }
+    input[type="text"] {
+      flex: 1;
+      font: 1rem/1.4 "Segoe UI", sans-serif;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+    }
+    button, .examples button {
+      font: 0.95rem/1.2 "Segoe UI", sans-serif;
+      background: var(--accent);
+      color: white;
+      border: 0;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+    .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .examples button { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+    button:disabled { opacity: 0.6; cursor: wait; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Ankith's Assistant</h1>
+    <p class="lede">Ask about Ankith's projects, skills, and experience, or ask an ordinary question. Questions about him come from his resume and notes, with a file citation. Other questions get a normal answer from general knowledge.</p>
+    <p class="note">The markdown in <code>data/</code> is sample data until you add your resume. Put <code>resume.pdf</code> or <code>resume.docx</code> in that folder, delete the sample files, and restart. A phone number or street address in the file is removed before the bot sees it. Do not commit those details to a public GitHub repo.</p>
+    <div id="log" aria-live="polite"></div>
+    <form id="ask">
+      <input id="question" type="text" name="question" placeholder="What is your strongest project?" autocomplete="off" required />
+      <button id="send" type="submit">Ask</button>
+    </form>
+    <div class="examples">
+      <button type="button">What are you looking for?</button>
+      <button type="button">What is your strongest project?</button>
+      <button type="button">What did you do at Sample Labs?</button>
+      <button type="button">What is on your education record?</button>
+    </div>
+  </main>
+  <script>
+    const log = document.querySelector("#log");
+    const form = document.querySelector("#ask");
+    const input = document.querySelector("#question");
+    const send = document.querySelector("#send");
+    const history = [];
+
+    function add(role, text) {
+      const block = document.createElement("p");
+      block.className = "msg";
+      const who = document.createElement("strong");
+      who.textContent = role === "user" ? "You" : "Assistant";
+      block.append(who, document.createElement("br"), document.createTextNode(text));
+      log.append(block);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    async function ask(question) {
+      add("user", question);
+      send.disabled = true;
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: question, history })
+        });
+        const payload = await response.json();
+        const reply = payload.reply || "No reply.";
+        add("assistant", reply);
+        history.push({ role: "user", content: question });
+        history.push({ role: "assistant", content: reply });
+      } catch (error) {
+        add("assistant", "The page could not reach the server.");
+      } finally {
+        send.disabled = false;
+        input.focus();
+      }
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const question = input.value.trim();
+      if (!question) return;
+      input.value = "";
+      ask(question);
+    });
+
+    document.querySelectorAll(".examples button").forEach((button) => {
+      button.addEventListener("click", () => ask(button.textContent));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.venv
+.index
+.env
+__pycache__
+**/__pycache__
+logs/*.jsonl
+eval/results.md
+.git
