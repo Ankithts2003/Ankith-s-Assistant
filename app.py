@@ -149,7 +149,6 @@ def _prior_from_history(message: str, history) -> str | None:
 if _ON_SPACE:
     import gradio as gr
 
-    @spaces.GPU(duration=30)
     def respond(message, history):
         question = (message or "").strip()
         if not question:
@@ -159,6 +158,12 @@ if _ON_SPACE:
             prior_user_question=_prior_from_history(question, history),
         )
         return result.text
+
+    # ZeroGPU will not start unless one Gradio button uses the GPU.
+    # The chat itself stays on the CPU so a greeting does not spend the free allowance.
+    @spaces.GPU(duration=5)
+    def gpu_ready(ping):
+        return ping or "ready"
 
     try:
         ensure_index()
@@ -170,6 +175,12 @@ if _ON_SPACE:
         title="Ankith's Assistant",
         description="Ask about Ankith, or ask anything else.",
     )
+    with demo:
+        with gr.Row(visible=False):
+            ping_in = gr.Textbox()
+            ping_out = gr.Textbox()
+            ping_btn = gr.Button()
+            ping_btn.click(gpu_ready, inputs=ping_in, outputs=ping_out)
 
 
 if __name__ == "__main__":
